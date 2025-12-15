@@ -51,3 +51,10 @@
   background: var(--primary-color);
   color: var(--modal-text-color);
 }
+.modal-footer {
+  display: flex;
+  margin: 0;
+}
+.modal-footer input {
+  min-width: 10px;
+}

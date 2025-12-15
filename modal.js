@@ -1,64 +1,37 @@
-import { saveTodo, todos, render, list, select } from "./index.js";
-
+import { list, saveLocalStorage, render } from "./script.js";
 export const modal = {
-  open() {
+  open(title, desc, id) {
+    const element = list.find((el) => el.id === id);
     const backdrop = document.createElement("div");
     backdrop.className = "backdrop";
-    backdrop.innerHTML = ` <div class="modal">
-        <div class="modal-header">
-          <form>
-            <h3>New note</h3>
-            <input
-              class="task-title-field"
-              type="text"
-              placeholder="Input your note..."
-            />
-          </form>
+    backdrop.innerHTML = `  
+      <div class="modal">
+        <h4 class="modal-title">${title}</h4>
+        <div class="modal-desc">
+            ${desc}
         </div>
-        <div class="modal-footer flex justify-between">
-          <button class="modal-btn cancel">Cancel</button>
-          <button class="modal-btn apply" type="submit">Apply</button>
+        <hr />
+        <div class="modal-footer">
+          <input type="checkbox"  ${
+            element.complete ? "checked" : ""
+          } /> <span>Выучил</span>
         </div>
-      </div>`;
+      </div>
+   `;
     document.body.appendChild(backdrop);
     backdrop.addEventListener("click", (event) => {
       const modalElem = event.target.closest(".modal");
       if (!modalElem) {
         modal.close();
-        return;
-      }
-      const cancel = event.target.closest(".cancel");
-      if (cancel) {
-        modal.close();
-      }
-      const apply = event.target.closest(".apply");
-      if (apply) {
-        const input = modalElem.querySelector(".task-title-field");
-        if (!input.value.trim()) {
-          return;
-        }
-        const newTask = { id: Date.now(), title: input.value, complete: false };
-        input.value = "";
-        select.value = "all";
-        todos.push(newTask);
-        saveTodo();
-        render(list);
-        modal.close();
       }
     });
-    const form = backdrop.querySelector("form");
-    form.addEventListener("submit", () => {
-      const input = backdrop.querySelector(".task-title-field");
-      if (!input.value.trim()) {
-        return;
+    backdrop.addEventListener("change", (event) => {
+      const checkbox = event.target.closest("input");
+      if (checkbox) {
+        element.complete = checkbox.checked;
+        saveLocalStorage();
+        render();
       }
-      const newTask = { id: Date.now(), title: input.value, complete: false };
-      input.value = "";
-      todos.push(newTask);
-      saveTodo();
-      select.value = "all";
-      render(list);
-      modal.close();
     });
   },
   close() {

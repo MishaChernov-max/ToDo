@@ -6,14 +6,24 @@
     <title>Document</title>
     <link rel="stylesheet" href="css/globals.css" />
     <link rel="stylesheet" href="css/flex.css" />
-    <link rel="stylesheet" href="css/header.css" />
-    <link rel="stylesheet" href="css/main.css" />
-    <link rel="stylesheet" href="css/footer.css" />
     <link rel="stylesheet" href="css/modal.css" />
-    <script type="module" src="/index.js" defer></script>
+    <link rel="stylesheet" href="css/studied-technologies.css" />
+    <script type="module" src="/script.js" defer></script>
   </head>
   <body>
-    <div class="container">
+    <!-- <div class="backdrop">
+      <div class="modal">
+        <h4 class="modal-title">HTML</h4>
+        <div class="modal-desc">
+            ${text}
+        </div>
+        <hr />
+        <div class="modal-footer">
+          <input type="checkbox" /> <span>Выучил</span>
+        </div>
+      </div>
+    </div>  -->
+    <!-- <div class="container">
       <header class="pt-40">
         <form class="flex justify-center items-center gap-16">
           <input class="input" type="search" placeholder="Search note..." />
@@ -30,6 +40,39 @@
       <footer>
         <button class="undo hidden">Undo</button>
         <button class="floating-btn">+</button>
+      </footer>
+    </div> -->
+    <div class="container">
+      <header>
+        <h1>Ваш прогресс</h1>
+        <div class="stripe"></div>
+      </header>
+      <main>
+        <ul></ul>
+      </main>
+      <footer>
+        <h2>Добавить технологию</h2>
+        <form class="flex flex-col gap-16">
+          <label>
+            <p>Название</p>
+            <input
+              name="title"
+              class="technology-title"
+              type="text"
+              placeholder="Введите название"
+            />
+          </label>
+          <label>
+            <p>Описание</p>
+            <input
+              name="description"
+              class="technology-description"
+              type="text"
+              placeholder="Введите описание"
+            />
+          </label>
+          <button type="submit">Создать</button>
+        </form>
       </footer>
     </div>
   </body>
