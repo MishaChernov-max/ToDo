@@ -1,0 +1,56 @@
+.app {
+  padding-top: 5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.select-input {
+  border: 1px solid #ccc;
+  height: 46px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  padding: 0 1rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+}
+.select {
+  width: 100%;
+  position: relative;
+}
+.select.open .select-dropdown {
+  display: block;
+}
+.select.open .select-dropdown input {
+  border-bottom: none;
+}
+.wrap {
+  width: 500px;
+}
+.select-dropdown {
+  position: absolute;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  top: 46px;
+  left: 0;
+  right: 0;
+  max-height: 200px;
+  overflow-y: auto;
+  box-shadow: 2px 3px 5px rgba(0, 0, 0, 0.3);
+  display: none;
+}
+.select-list {
+  padding: 0;
+  margin: 0;
+  list-style-type: none;
+}
+.select-item {
+  padding: 1rem;
+  border-bottom: 1px solid #ccc;
+}
+.select-item:hover {
+  background-color: #eee;
+  cursor: pointer;
+  transition: 0.15s background-color ease-in;
+}
