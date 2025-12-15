@@ -1,0 +1,54 @@
+body {
+  background: linear-gradient(to right, #22d1ee, #3d5af1);
+  padding-top: 10%;
+}
+.slider {
+  width: 960px;
+  padding: 60px;
+  background-color: #fff;
+  border-radius: 40px;
+  margin: 0 auto;
+}
+.btn {
+  padding: 16px 8px;
+  height: 25px;
+  display: flex;
+  align-items: center;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  margin: 15px;
+}
+.wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.dot {
+  background-color: #ededed;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.dot.active {
+  width: 24px;
+  height: 8px;
+  background: #3d5af1;
+  border-radius: 20%;
+}
+.dotAreaSize {
+  display: flex;
+  gap: 10px;
+  margin: 0 auto;
+  justify-content: center;
+  padding-top: 25px;
+}
+.imageArea img {
+  width: 192px;
+  height: 256px;
+  margin-left: 32px;
+}
+.imageArea img.active {
+  transform: perspective(600px) translateZ(80px);
+}

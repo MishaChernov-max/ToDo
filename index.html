@@ -10,27 +10,25 @@
     <link rel="stylesheet" href="css/main.css" />
     <link rel="stylesheet" href="css/footer.css" />
     <link rel="stylesheet" href="css/modal.css" />
-    <script type="module" src="/index.js" defer></script>
+    <link rel="stylesheet" href="css/slider.css" />
+    <script type="module" src="/slider.js" defer></script>
   </head>
   <body>
     <div class="container">
-      <header class="pt-40">
-        <form class="flex justify-center items-center gap-16">
-          <input class="input" type="search" placeholder="Search note..." />
-          <select class="select">
-            <option value="all">ALL</option>
-            <option value="complete">Complete</option>
-            <option value="incomplete">Incomplete</option>
-          </select>
-        </form>
-      </header>
-      <main class="main">
-        <ul class="list flex flex-col gap-16 justify-center"></ul>
-      </main>
-      <footer>
-        <button class="undo hidden">Undo</button>
-        <button class="floating-btn">+</button>
-      </footer>
+      <div class="slider">
+        <div class="wrap">
+          <button class="btn prev">
+            <img src="/img/Left-Arrow.svg" alt="Left-arrow" />
+          </button>
+          <div class="imageArea">
+            <img src="img/picture1.svg" />
+          </div>
+          <button class="btn next">
+            <img src="/img/Right-Arrow.svg" alt="Right-arrow" />
+          </button>
+        </div>
+        <div class="dotAreaSize"></div>
+      </div>
     </div>
   </body>
 </html>
