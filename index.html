@@ -10,27 +10,52 @@
     <link rel="stylesheet" href="css/main.css" />
     <link rel="stylesheet" href="css/footer.css" />
     <link rel="stylesheet" href="css/modal.css" />
-    <script type="module" src="/index.js" defer></script>
+    <script type="module" src="/validate.js" defer></script>
   </head>
   <body>
     <div class="container">
-      <header class="pt-40">
-        <form class="flex justify-center items-center gap-16">
-          <input class="input" type="search" placeholder="Search note..." />
-          <select class="select">
-            <option value="all">ALL</option>
-            <option value="complete">Complete</option>
-            <option value="incomplete">Incomplete</option>
-          </select>
-        </form>
-      </header>
-      <main class="main">
-        <ul class="list flex flex-col gap-16 justify-center"></ul>
-      </main>
-      <footer>
-        <button class="undo hidden">Undo</button>
-        <button class="floating-btn">+</button>
-      </footer>
+      <form>
+        <h1>Contact us</h1>
+        <div class="flex gap-16 mb-20">
+          <label class="flex flex-col items-start">
+            <p>First Name</p>
+            <input type="text" name="firstName" />
+          </label>
+          <label class="flex flex-col items-start">
+            <p>Last Name</p>
+            <input type="text" name="lastName" />
+          </label>
+        </div>
+        <label class="flex flex-col items-start mb-20">
+          <p>Email Address</p>
+          <input type="text" name="email" />
+        </label>
+        <label class="flex flex-col items-start mb-20">
+          <p>Query Type</p>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="group" />
+              <span>General Enquiry</span>
+            </label>
+
+            <label class="radio-option">
+              <input type="radio" name="group" />
+              <span>Support Request</span>
+            </label>
+          </div>
+        </label>
+        <label class="flex flex-col items-start mb-20">
+          <p>Message</p>
+          <input type="text" name="message" />
+        </label>
+        <div class="flex">
+          <input type="checkbox" name="checkbox" />
+          <span class="confirm-text"
+            >I consent to being contacted by the team</span
+          >
+        </div>
+        <button type="submit">Submit</button>
+      </form>
     </div>
   </body>
 </html>
