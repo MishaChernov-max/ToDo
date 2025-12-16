@@ -11,7 +11,39 @@
   /* Typography */
   --font-size-base: 20px;
 }
+body {
+  background: gray;
+}
 .container {
   max-width: 750px;
   margin: 0 auto;
+}
+
+.accordion-item {
+  margin-bottom: 10px;
+}
+
+.accordion-header {
+  width: 100%;
+  text-align: left;
+  padding: 10px 14px;
+  border: 1px solid #fff;
+  background: #fff;
+  cursor: pointer;
+}
+
+.accordion-panel {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.2s ease;
+  border: 1px solid #ddd;
+  border-top: none;
+  padding: 0 14px;
+  background: white;
+}
+
+.accordion-item.active .accordion-panel {
+  max-height: 200px;
+  padding-top: 10px;
+  padding-bottom: 10px;
 }
